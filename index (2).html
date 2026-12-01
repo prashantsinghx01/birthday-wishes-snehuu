@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday Bhawana (Snehu) ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0b0618;
+      --bg-mid: #160c2e;
+      --bg-glow: #251347;
+      --lavender: #d6b4ff;
+      --lavender-soft: rgba(214, 180, 255, 0.16);
+      --rosegold: #f2c1b6;
+      --rosegold-bright: #ffd9cf;
+      --glass-bg: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(242, 193, 182, 0.28);
+      --text-main: #f8f5ff;
+      --text-muted: #cfc4e3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top center, var(--bg-glow) 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    body.locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* Ambient Background Canvases */
+    #stars-canvas, #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #stars-canvas {
+      z-index: 0;
+    }
+
+    #confetti-canvas {
+      z-index: 999;
+    }
+
+    /* Soft Glowing Orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 {
+      width: 260px;
+      height: 260px;
+      background: #9d5cff;
+      top: -60px;
+      left: -60px;
+    }
+    .orb-2 {
+      width: 280px;
+      height: 280px;
+      background: #e8998d;
+      bottom: -80px;
+      right: -80px;
+    }
+
+    /* Screen 1: Entry Curtain */
+    #entry-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      background: radial-gradient(circle at center, #1e103d 0%, #0b0618 85%);
+      transition: opacity 0.9s ease, transform 0.9s ease, visibility 0.9s ease;
+    }
+
+    #entry-screen.hidden {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gift-wrapper {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(242, 193, 182, 0.25) 0%, rgba(214, 180, 255, 0.08) 70%);
+      border: 1.5px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 52px;
+      margin-bottom: 24px;
+      box-shadow: 0 0 38px rgba(214, 180, 255, 0.35), inset 0 0 20px rgba(242, 193, 182, 0.2);
+      animation: floatGift 2.8s ease-in-out infinite;
+      cursor: pointer;
+    }
+
+    @keyframes floatGift {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-10px) scale(1.04); }
+    }
+
+    .entry-subtitle {
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--rosegold);
+      margin-bottom: 10px;
+    }
+
+    .entry-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.4rem;
+      color: var(--text-main);
+      margin-bottom: 28px;
+      text-shadow: 0 0 24px rgba(214, 180, 255, 0.45);
+      line-height: 1.25;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #c68eff 0%, #f2b5a8 100%);
+      color: #16092b;
+      border: none;
+      padding: 15px 34px;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(214, 180, 255, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.95);
+    }
+
+    .entry-hint {
+      margin-top: 16px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      opacity: 0.8;
+    }
+
+    /* Music Button */
+    #music-btn {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 50;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(22, 12, 46, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      color: var(--rosegold-bright);
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #music-btn.playing {
+      animation: pulseMusic 2s infinite;
+      border-color: var(--lavender);
+    }
+
+    @keyframes pulseMusic {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(214, 180, 255, 0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(214, 180, 255, 0); }
+    }
+
+    /* Main Container */
+    main {
+      position: relative;
+      z-index: 2;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 76px 20px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    /* Glass Card Base */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--rosegold);
+      background: rgba(242, 193, 182, 0.12);
+      border: 1px solid rgba(242, 193, 182, 0.3);
+      padding: 5px 14px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+    }
+
+    .section-heading {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.15rem;
+      color: var(--rosegold-bright);
+      margin-bottom: 12px;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    /* Section 2: Hero */
+    .hero {
+      text-align: center;
+      padding: 14px 6px 6px;
+    }
+
+    .date-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 18px;
+      border-radius: 50px;
+      background: linear-gradient(135deg, rgba(214, 180, 255, 0.18), rgba(242, 193, 182, 0.18));
+      border: 1px solid var(--glass-border);
+      color: var(--rosegold-bright);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.8rem, 11vw, 3.8rem);
+      background: linear-gradient(135deg, #ffffff 10%, #e5c6ff 55%, #f7c7bc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 6px 18px rgba(214, 180, 255, 0.25));
+    }
+
+    .hero-sub {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    .hero-sub strong {
+      color: var(--rosegold-bright);
+      font-weight: 500;
+    }
+
+    /* Section 3: Interactive Cake */
+    .cake-section {
+      text-align: center;
+    }
+
+    .cake-stage {
+      position: relative;
+      height: 195px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      margin: 10px auto 18px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .cake {
+      position: relative;
+      width: 170px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .candle {
+      position: relative;
+      width: 14px;
+      height: 44px;
+      background: repeating-linear-gradient(
+        45deg,
+        #fff5f3,
+        #fff5f3 6px,
+        #f2b5a8 6px,
+        #f2b5a8 12px
+      );
+      border-radius: 4px 4px 0 0;
+      z-index: 3;
+    }
+
+    .flame {
+      position: absolute;
+      top: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 24px;
+      background: radial-gradient(ellipse at bottom, #fff7b2 0%, #ffb74d 55%, #ff6f61 100%);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      box-shadow: 0 0 18px #ffb74d, 0 0 36px rgba(255, 167, 38, 0.7);
+      animation: flicker 0.6s ease-in-out infinite alternate;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .flame.out {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.1);
+      animation: none;
+    }
+
+    .smoke {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.65);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .smoke.rise {
+      animation: smokeRise 1.4s ease-out forwards;
+    }
+
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+      100% { transform: translateX(-50%) scale(1.08, 0.94) rotate(2deg); }
+    }
+
+    @keyframes smokeRise {
+      0% { opacity: 0.8; transform: translate(-50%, 0) scale(0.8); }
+      100% { opacity: 0; transform: translate(-40%, -48px) scale(2.8); }
+    }
+
+    .cake-top {
+      width: 132px;
+      height: 40px;
+      background: linear-gradient(180deg, #f9d7d0 0%, #e6a8b8 100%);
+      border-radius: 14px 14px 4px 4px;
+      position: relative;
+      box-shadow: inset 0 6px 0 rgba(255, 255, 255, 0.35);
+      z-index: 2;
+    }
+
+    .cake-drip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 16px;
+      background: #fff4f8;
+      border-radius: 14px 14px 10px 10px;
+    }
+
+    .cake-bottom {
+      width: 166px;
+      height: 54px;
+      background: linear-gradient(180deg, #c79bff 0%, #9766d6 100%);
+      border-radius: 10px 10px 14px 14px;
+      position: relative;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .cake-plate {
+      width: 196px;
+      height: 12px;
+      background: linear-gradient(90deg, rgba(242,193,182,0.3), rgba(255,255,255,0.65), rgba(242,193,182,0.3));
+      border-radius: 50%;
+      margin-top: -2px;
+    }
+
+    .cake-prompt {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      min-height: 44px;
+      transition: color 0.3s ease;
+    }
+
+    .cake-prompt.wished {
+      color: var(--rosegold-bright);
+      font-weight: 500;
+    }
+
+    /* Section 4: Heartfelt Letter */
+    .letter-card {
+      position: relative;
+    }
+
+    .letter-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    #typed-letter {
+      font-size: 0.95rem;
+      color: #f4eeff;
+      white-space: pre-line;
+      min-height: 220px;
+      line-height: 1.8;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      background: var(--rosegold-bright);
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    /* Section 5: Compliment Jar (Option 3) */
+    .jar-section {
+      text-align: center;
+    }
+
+    .jar-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .jar-visual {
+      width: 118px;
+      height: 132px;
+      margin: 0 auto 20px;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .jar-visual:active {
+      transform: scale(0.94);
+    }
+
+    .jar-lid {
+      width: 72px;
+      height: 18px;
+      background: linear-gradient(90deg, #d79c8e, #f7d2c8, #d79c8e);
+      border-radius: 8px 8px 3px 3px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+    }
+
+    .jar-body {
+      width: 112px;
+      height: 112px;
+      margin: -2px auto 0;
+      border-radius: 24px 24px 32px 32px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(214, 180, 255, 0.08));
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      box-shadow: 0 0 30px rgba(214, 180, 255, 0.25), inset 0 0 20px rgba(242, 193, 182, 0.18);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .jar-sparkle {
+      font-size: 1.1rem;
+      animation: floatSparkle 2.4s ease-in-out infinite;
+    }
+    .jar-sparkle:nth-child(2) { animation-delay: 0.4s; }
+    .jar-sparkle:nth-child(3) { animation-delay: 0.8s; }
+    .jar-sparkle:nth-child(4) { animation-delay: 1.2s; }
+    .jar-sparkle:nth-child(5) { animation-delay: 1.6s; }
+
+    @keyframes floatSparkle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .compliment-box {
+      background: linear-gradient(135deg, rgba(214, 180, 255, 0.14), rgba(242, 193, 182, 0.12));
+      border: 1px solid rgba(242, 193, 182, 0.35);
+      border-radius: 18px;
+      padding: 20px 18px;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .compliment-box.pop {
+      animation: popNote 0.4s ease;
+    }
+
+    @keyframes popNote {
+      0% { transform: scale(0.92); opacity: 0.5; }
+      60% { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    #compliment-text {
+      font-size: 0.96rem;
+      color: var(--text-main);
+      font-weight: 400;
+    }
+
+    #compliment-count {
+      margin-top: 8px;
+      font-size: 0.74rem;
+      color: var(--rosegold);
+      letter-spacing: 1px;
+    }
+
+    .btn-secondary {
+      background: rgba(214, 180, 255, 0.16);
+      color: var(--rosegold-bright);
+      border: 1px solid var(--glass-border);
+      padding: 12px 26px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      font-family: 'Poppins', sans-serif;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.96);
+      background: rgba(214, 180, 255, 0.28);
+    }
+
+    /* Section 6: Tap to Reveal Flip Cards */
+    .cards-section {
+      text-align: center;
+    }
+
+    .cards-hint {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .flip-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .flip-card {
+      perspective: 1000px;
+      height: 132px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 1px solid var(--glass-border);
+    }
+
+    .flip-front {
+      background: linear-gradient(135deg, rgba(214, 180, 255, 0.14), rgba(255, 255, 255, 0.05));
+    }
+
+    .flip-front-icon {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .flip-front h3 {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--rosegold-bright);
+    }
+
+    .flip-front span {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .flip-back {
+      background: linear-gradient(135deg, rgba(242, 193, 182, 0.22), rgba(167, 114, 255, 0.22));
+      transform: rotateY(180deg);
+      border-color: rgba(242, 193, 182, 0.5);
+    }
+
+    .flip-back p {
+      font-size: 0.92rem;
+      color: #fff;
+      line-height: 1.55;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 18px 10px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-note {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.6rem;
+      color: var(--rosegold-bright);
+    }
+
+    .footer-small {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body class="locked">
+
+  <!-- Background Stars & Confetti -->
+  <canvas id="stars-canvas"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+
+  <!-- Background Audio (Upload song.mp3 in same GitHub folder) -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="song.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Music Toggle Button -->
+  <button id="music-btn" aria-label="Toggle Music" title="Play / Pause Music">🎵</button>
+
+  <!-- Screen 1: Surprise Entry Curtain -->
+  <div id="entry-screen">
+    <div class="gift-wrapper" id="gift-trigger">🎁</div>
+    <p class="entry-subtitle">02 December • Midnight Surprise</p>
+    <h2 class="entry-title">A Special Surprise<br>for Snehu ✨</h2>
+    <button class="btn-primary" id="open-btn">Tap to Open 🎁</button>
+    <p class="entry-hint">Sound on rakhna for the best vibe 🎧</p>
+  </div>
+
+  <!-- Main Content -->
+  <main>
+
+    <!-- Section 2: Hero Banner -->
+    <section class="hero">
+      <div class="date-badge">✨ 02 December ✨</div>
+      <h1>Happy Birthday,<br>Bhawana!</h1>
+      <p class="hero-sub">aka meri sabse pyaari <strong>Sneha (Snehu)</strong> 🌸</p>
+    </section>
+
+    <!-- Section 3: Interactive Birthday Cake -->
+    <section class="glass-card cake-section">
+      <span class="section-tag">Make A Wish</span>
+      <h2 class="section-heading">Blow the Candle 🎂</h2>
+      <div class="cake-stage" id="cake-stage" role="button" tabindex="0" aria-label="Tap to blow candle">
+        <div class="cake">
+          <div class="candle">
+            <div class="flame" id="candle-flame"></div>
+            <div class="smoke" id="candle-smoke"></div>
+          </div>
+          <div class="cake-top">
+            <div class="cake-drip"></div>
+          </div>
+          <div class="cake-bottom">SNEHU ✨</div>
+          <div class="cake-plate"></div>
+        </div>
+      </div>
+      <p class="cake-prompt" id="cake-prompt">
+        Aankhein band karke ek wish maango Snehu... aur candle par tap karke bujhao! 🕯️
+      </p>
+    </section>
+
+    <!-- Section 4: Heartfelt Birthday Letter -->
+    <section class="glass-card letter-card">
+      <div class="letter-header">
+        <span class="section-tag">From The Heart</span>
+        <h2 class="section-heading">A Little Note For You 💌</h2>
+      </div>
+      <div id="typed-letter"></div>
+    </section>
+
+    <!-- Section 5: Option 3 - Compliment Jar -->
+    <section class="glass-card jar-section">
+      <span class="section-tag">Little Reminders</span>
+      <h2 class="section-heading">Snehu's Compliment Jar ✨</h2>
+      <p class="jar-sub">Jar ya button par tap karo aur padho kuch pyaari baatein tumhare liye:</p>
+
+      <div class="jar-visual" id="jar-trigger" role="button" tabindex="0" aria-label="Tap jar for a note">
+        <div class="jar-lid"></div>
+        <div class="jar-body">
+          <span class="jar-sparkle">✨</span>
+          <span class="jar-sparkle">🌸</span>
+          <span class="jar-sparkle">💫</span>
+          <span class="jar-sparkle">🦋</span>
+          <span class="jar-sparkle">💖</span>
+        </div>
+      </div>
+
+      <div class="compliment-box" id="compliment-box">
+        <p id="compliment-text">Tap below to open your first glowing note! ✨</p>
+        <span id="compliment-count">0 / 7</span>
+      </div>
+
+      <button class="btn-secondary" id="jar-btn">Tap for a Note 💌</button>
+    </section>
+
+    <!-- Section 6: Tap to Reveal 3 Special Cards -->
+    <section class="glass-card cards-section">
+      <span class="section-tag">Tap To Flip</span>
+      <h2 class="section-heading">3 Special Things 💫</h2>
+      <p class="cards-hint">Har card par tap karo aur dekho andar kya chhupa hai:</p>
+
+      <div class="flip-grid">
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-front-icon">🌸</div>
+              <h3>Sabse Acchi Baat?</h3>
+              <span>Tap to reveal</span>
+            </div>
+            <div class="flip-back">
+              <p>Tumhari simplicity aur woh smile jo kisi ka bhi din bana de.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-front-icon">🤝</div>
+              <h3>Ek Promise?</h3>
+              <span>Tap to reveal</span>
+            </div>
+            <div class="flip-back">
+              <p>Chahe computer seekhna ho ya life mein koi bhi help chahiye ho—I'm always just a text away.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="flip-front-icon">🎯</div>
+              <h3>Next Year Goal?</h3>
+              <span>Tap to reveal</span>
+            </div>
+            <div class="flip-back">
+              <p>Agle birthday tak tumhe ekdum pro bana dena hai—aur dher saari nayi memories banani hain!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p class="footer-note">Made with lots of care, specially for Snehu ❤️</p>
+      <button class="btn-primary" id="celebrate-btn">Celebrate Again 🎉</button>
+      <p class="footer-small">Happy Birthday Bhawana • Stay Blessed Always ✨</p>
+    </footer>
+
+  </main>
+
+  <script>
+    // 1. Twinkling Stars Background
+    const starsCanvas = document.getElementById('stars-canvas');
+    const sCtx = starsCanvas.getContext('2d');
+    let stars = [];
+
+    function resizeCanvases() {
+      starsCanvas.width = window.innerWidth;
+      starsCanvas.height = window.innerHeight;
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+      initStars();
+    }
+
+    function initStars() {
+      stars = [];
+      const count = Math.min(90, Math.floor((window.innerWidth * window.innerHeight) / 9000));
+      for (let i = 0; i < count; i++) {
+        stars.push({
+          x: Math.random() * starsCanvas.width,
+          y: Math.random() * starsCanvas.height,
+          r: Math.random() * 1.6 + 0.4,
+          alpha: Math.random(),
+          speed: (Math.random() * 0.015 + 0.005) * (Math.random() < 0.5 ? 1 : -1),
+          color: Math.random() < 0.3 ? '#f2c1b6' : '#e4ccff'
+        });
+      }
+    }
+
+    function animateStars() {
+      sCtx.clearRect(0, 0, starsCanvas.width, starsCanvas.height);
+      for (const s of stars) {
+        s.alpha += s.speed;
+        if (s.alpha <= 0.15 || s.alpha >= 1) s.speed *= -1;
+        sCtx.beginPath();
+        sCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        sCtx.fillStyle = s.color;
+        sCtx.globalAlpha = Math.max(0.1, Math.min(1, s.alpha));
+        sCtx.fill();
+      }
+      sCtx.globalAlpha = 1;
+      requestAnimationFrame(animateStars);
+    }
+
+    // 2. Pure JS Confetti System (Zero External Dependencies)
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let particles = [];
+    const confettiColors = ['#d6b4ff', '#f2c1b6', '#ffd9cf', '#a66cff', '#ffffff', '#ff9ebb'];
+
+    function launchConfetti(amount = 90) {
+      for (let i = 0; i < amount; i++) {
+        particles.push({
+          x: confettiCanvas.width * (0.15 + Math.random() * 0.7),
+          y: confettiCanvas.height * 0.35 + (Math.random() * 60 - 30),
+          vx: (Math.random() - 0.5) * 11,
+          vy: (Math.random() - 0.85) * 13,
+          size: Math.random() * 6 + 4,
+          color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.25,
+          life: 1
+        });
+      }
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.28; // gravity
+        p.vx *= 0.99;
+        p.rot += p.vRot;
+        p.life -= 0.008;
+
+        if (p.life <= 0 || p.y > confettiCanvas.height + 20) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate(p.rot);
+        cCtx.globalAlpha = p.life;
+        cCtx.fillStyle = p.color;
+        cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        cCtx.restore();
+      }
+      requestAnimationFrame(animateConfetti);
+    }
+
+    resizeCanvases();
+    window.addEventListener('resize', resizeCanvases);
+    animateStars();
+    animateConfetti();
+
+    // 3. Audio Handling (Graceful if song.mp3 is not present)
+    const bgMusic = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-btn');
+    let isPlaying = false;
+
+    function playMusic() {
+      bgMusic.play().then(() => {
+        isPlaying = true;
+        musicBtn.classList.add('playing');
+        musicBtn.textContent = '⏸️';
+      }).catch(() => {
+        // Silently ignore if song.mp3 is missing or blocked
+        isPlaying = false;
+      });
+    }
+
+    musicBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        bgMusic.pause();
+        isPlaying = false;
+        musicBtn.classList.remove('playing');
+        musicBtn.textContent = '🎵';
+      } else {
+        playMusic();
+      }
+    });
+
+    // 4. Entry Curtain Unlock + Typing Letter
+    const entryScreen = document.getElementById('entry-screen');
+    const openBtn = document.getElementById('open-btn');
+    const giftTrigger = document.getElementById('gift-trigger');
+    const typedLetterEl = document.getElementById('typed-letter');
+
+    const letterText = `Happy Birthday, Snehu! 🎉
+
+Tumse milne ke baad yeh tumhara pehla birthday hai, aur sach kahun toh yeh mere liye bhi bahut special hai. Kuch log zindagi mein aakar bina kisi shor ke sab kuch behtar bana dete hain—tum bilkul waisi hi ho.
+
+Chahe humari normal baatein hon ya bina baat ki hasi, tumhare saath har moment aasaan aur accha lagta hai. Dua hai ki tum hamesha aise hi muskurati raho, jo seekhna aur paana chahti ho woh sab tumhe mile.
+
+Once again, Happy Birthday Bhawana—stay the sweetest Sneha always! ✨`;
+
+    let typingStarted = false;
+
+    function startTyping() {
+      if (typingStarted) return;
+      typingStarted = true;
+      let idx = 0;
+      typedLetterEl.innerHTML = '<span class="cursor"></span>';
+
+      function typeStep() {
+        if (idx <= letterText.length) {
+          const current = letterText.slice(0, idx);
+          typedLetterEl.innerHTML = current + '<span class="cursor"></span>';
+          idx++;
+          setTimeout(typeStep, 26);
+        } else {
+          typedLetterEl.textContent = letterText;
+        }
+      }
+      setTimeout(typeStep, 600);
+    }
+
+    function openSurprise() {
+      entryScreen.classList.add('hidden');
+      document.body.classList.remove('locked');
+      launchConfetti(110);
+      playMusic();
+      startTyping();
+    }
+
+    openBtn.addEventListener('click', openSurprise);
+    giftTrigger.addEventListener('click', openSurprise);
+
+    // 5. Interactive Cake Candle
+    const cakeStage = document.getElementById('cake-stage');
+    const flame = document.getElementById('candle-flame');
+    const smoke = document.getElementById('candle-smoke');
+    const cakePrompt = document.getElementById('cake-prompt');
+    let candleBlown = false;
+
+    cakeStage.addEventListener('click', () => {
+      if (!candleBlown) {
+        candleBlown = true;
+        flame.classList.add('out');
+        smoke.classList.add('rise');
+        cakePrompt.textContent = 'Wish locked! May all your dreams come true, Snehu ✨🎉';
+        cakePrompt.classList.add('wished');
+        launchConfetti(100);
+      } else {
+        // Relight if tapped again for fun
+        candleBlown = false;
+        flame.classList.remove('out');
+        smoke.classList.remove('rise');
+        cakePrompt.textContent = 'Ek aur wish maang lo Snehu... phir se tap karke bujhao! 🕯️';
+        cakePrompt.classList.remove('wished');
+      }
+    });
+
+    // 6. Compliment Jar (Option 3)
+    const compliments = [
+      "Tumhari smile sach mein kisi ka bhi off mood ek second mein theek kar sakti hai. 🌸",
+      "Tumhare saath baat karke kabhi formality nahi lagti—sab kuch bilkul real aur sukoon wala lagta hai. ✨",
+      "Nayi cheezein seekhne ka tumhara interest aur dedication bahut inspiring hai! 💫",
+      "Bina zyada bole bhi sab samajh jaana—yeh quality bahut kam logon mein hoti hai. 🦋",
+      "Tumhari simplicity hi tumhe sabse alag aur sabse khaas banati hai, Snehu. 💖",
+      "Chahe din kitna bhi hectic ho, tumhari ek chhoti si baat bhi accha feel kara deti hai. 🌙",
+      "Aaj ke din bas itna yaad rakhna—you deserve all the happiness, peace, and success in the world! 👑"
+    ];
+
+    let currentNote = -1;
+    const jarBtn = document.getElementById('jar-btn');
+    const jarTrigger = document.getElementById('jar-trigger');
+    const complimentBox = document.getElementById('compliment-box');
+    const complimentText = document.getElementById('compliment-text');
+    const complimentCount = document.getElementById('compliment-count');
+
+    function showNextCompliment() {
+      currentNote = (currentNote + 1) % compliments.length;
+      complimentText.textContent = compliments[currentNote];
+      complimentCount.textContent = `${currentNote + 1} / ${compliments.length}`;
+      complimentBox.classList.remove('pop');
+      void complimentBox.offsetWidth; // trigger reflow
+      complimentBox.classList.add('pop');
+      jarBtn.textContent = currentNote === compliments.length - 1 ? 'Read Again ✨' : 'Next Note 💌';
+    }
+
+    jarBtn.addEventListener('click', showNextCompliment);
+    jarTrigger.addEventListener('click', showNextCompliment);
+
+    // 7. Celebrate Again Button
+    document.getElementById('celebrate-btn').addEventListener('click', () => {
+      launchConfetti(130);
+    });
+  </script>
+</body>
+</html>
